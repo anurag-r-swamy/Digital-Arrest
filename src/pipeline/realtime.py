@@ -8,12 +8,18 @@ import time
 from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from threading import Event, Thread
 from typing import Literal
 
 import numpy as np
 
 from src.pipeline.buffers import AudioTimelineBuffer, FramePacket, GracefulQueue, SyncedChunk
+from src.alerts.explanations import explain_branches
+from src.alerts.logger import log_alert
+from src.fusion.risk import RiskSmoother, risk_level
+from src.fusion.rules import apply_risk_rule, build_explanation
+from src.utils.interfaces import BranchOutput, InferenceBranch
 
 
 def _load_cv2() -> object:
@@ -38,6 +44,18 @@ class InputConfig:
     overlap: float = 0.5
     queue_size: int = 128
     max_audio_buffer_seconds: float = 30.0
+
+
+@dataclass(frozen=True)
+class RiskEvent:
+    """Risk decision emitted for one synchronized input chunk."""
+
+    timestamp: float
+    score: float
+    level: str
+    rule_applied: bool
+    branch_outputs: dict[str, BranchOutput]
+    explanation: str
 
 
 class RealtimeInputPipeline:
@@ -258,6 +276,145 @@ class RealtimeInputPipeline:
                 audio[dst_start:dst_end] = self._file_audio[src_start:src_end]
             return audio
         return self._audio_timeline.get_window(start_time, end_time)
+
+
+class RealtimePipeline:
+    """Run enabled branches concurrently and emit smoothed risk events."""
+
+    def __init__(
+        self,
+        branches: dict[str, InferenceBranch],
+        fusion: object,
+        input_pipeline: RealtimeInputPipeline | None = None,
+        *,
+        branch_thresholds: dict[str, float] | None = None,
+        high_threshold: float = 0.75,
+        medium_threshold: float = 0.45,
+        minimum_modalities: int = 2,
+        ema_alpha: float = 0.35,
+        smoothing_window: int = 5,
+        max_workers: int | None = None,
+        alert_log_path: str | Path | None = None,
+    ) -> None:
+        """Create a concurrent branch executor and optional input source."""
+        self.branches = branches
+        self.fusion = fusion
+        self.input_pipeline = input_pipeline
+        self.branch_thresholds = branch_thresholds or {}
+        self.high_threshold = high_threshold
+        self.medium_threshold = medium_threshold
+        self.minimum_modalities = minimum_modalities
+        self.smoother = RiskSmoother(alpha=ema_alpha, window_size=smoothing_window)
+        self.max_workers = max_workers or max(1, len(branches))
+        self.alert_log_path = alert_log_path
+        self._stop_event = Event()
+
+    def process(self, chunk: object) -> RiskEvent:
+        """Infer branches in parallel, fuse outputs, and apply risk rules."""
+        if self._stop_event.is_set():
+            raise RuntimeError("Realtime pipeline is stopped.")
+        branch_outputs = self._infer_branches(chunk)
+        fused = self.fusion.combine(branch_outputs)
+        modality_scores = {name: output.score for name, output in branch_outputs.items()}
+        smoothed_score = self.smoother.update(fused.score)
+        normalized_score, rule_level, rule_applied = apply_risk_rule(
+            fused_score=smoothed_score,
+            modality_scores=modality_scores,
+            thresholds=self.branch_thresholds or self.high_threshold,
+            minimum_modalities=self.minimum_modalities,
+            high_threshold=self.high_threshold,
+        )
+        level = rule_level
+        if rule_level == "High" and not rule_applied:
+            level = risk_level(
+                normalized_score,
+                medium_threshold=self.medium_threshold,
+                high_threshold=self.high_threshold,
+            )
+        branch_explanations = {
+            name: output.explanation for name, output in branch_outputs.items() if output.explanation
+        }
+        explanation = build_explanation(
+            fused_score=normalized_score,
+            modality_scores=modality_scores,
+            modality_explanations=branch_explanations,
+            level=level,
+        )
+        if level == "High":
+            explanation = explain_branches(normalized_score * 100.0, level, branch_outputs, explanation)
+        event = RiskEvent(
+            timestamp=float(getattr(chunk, "end_time", time.time())),
+            score=normalized_score * 100.0,
+            level=level,
+            rule_applied=rule_applied,
+            branch_outputs=branch_outputs,
+            explanation=explanation,
+        )
+        if self.alert_log_path is not None:
+            log_alert(self.alert_log_path, risk_event_to_dict(event))
+        return event
+
+    def run(self, timeout: float = 0.2):
+        """Yield risk events until the input source is exhausted or stopped."""
+        if self.input_pipeline is None:
+            raise ValueError("An input_pipeline is required to run streaming inference.")
+        self._stop_event.clear()
+        self.input_pipeline.start()
+        try:
+            while not self._stop_event.is_set():
+                chunk = self.input_pipeline.get_chunk(timeout=timeout)
+                if chunk is not None:
+                    yield self.process(chunk)
+                elif self.input_pipeline.is_finished:
+                    break
+        finally:
+            self.input_pipeline.stop()
+
+    def stop(self) -> None:
+        """Stop processing and request input shutdown."""
+        self._stop_event.set()
+        if self.input_pipeline is not None:
+            self.input_pipeline.stop()
+
+    def _infer_branches(self, chunk: object) -> dict[str, BranchOutput]:
+        """Run branch inference concurrently while preserving branch names."""
+        def run_one(item: tuple[str, InferenceBranch]) -> tuple[str, BranchOutput]:
+            name, branch = item
+            return name, branch.infer(chunk)
+
+        with ThreadPoolExecutor(max_workers=self.max_workers, thread_name_prefix="branch") as executor:
+            return dict(executor.map(run_one, self.branches.items()))
+
+
+def risk_event_to_dict(event: RiskEvent) -> dict[str, object]:
+    """Convert a risk event to JSON-safe local-log data."""
+    return {
+        "timestamp": event.timestamp,
+        "score": event.score,
+        "level": event.level,
+        "rule_applied": event.rule_applied,
+        "explanation": event.explanation,
+        "branches": {
+            name: {
+                "score": output.score,
+                "labels": _json_safe(output.labels),
+                "explanation": output.explanation,
+            }
+            for name, output in event.branch_outputs.items()
+        },
+    }
+
+
+def _json_safe(value: object) -> object:
+    if isinstance(value, dict):
+        return {str(key): _json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.generic):
+        return value.item()
+    return value
 
 
 def _extract_audio_from_video(video_path: Path, sample_rate: int) -> tuple[np.ndarray, float]:

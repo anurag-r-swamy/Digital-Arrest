@@ -71,6 +71,28 @@ python -c "from src.fusion.train import train; train('configs/fusion.yaml')"
 python scripts/ablation_fusion.py
 ```
 
+Launch the local Streamlit interface for recorded-call upload, webcam
+snapshot preview, branch ablation switches, risk timeline, and explanations:
+
+```powershell
+streamlit run app/streamlit_app.py
+```
+
+Evaluation and profiling scripts write CSV and Markdown artifacts under
+`reports/`:
+
+```powershell
+python scripts/evaluate.py --input reports/evaluation_input.csv
+python scripts/profile_latency.py --callable package.module:function
+python scripts/export_onnx.py --factory package.module:factory --example-shape 1 3 224 224
+python scripts/bias_check.py --input reports/evaluation_input.csv --score-column fused
+```
+
+The evaluation CSV requires `y_true` plus score columns such as `acoustic`,
+`semantic`, `visual`, and `fused`. Optional `skin_tone`, `gender`, and
+`accent` columns enable subgroup analysis. ONNX export requires locally
+installed ONNX/ONNX Runtime packages and never downloads models.
+
 Use `configs/pipeline.yaml` to select an input source, enable or disable branches, choose CPU/GPU automatically, and configure the optional local JSONL log.
 
 ## Project layout
