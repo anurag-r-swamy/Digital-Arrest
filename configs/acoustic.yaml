@@ -1,0 +1,27 @@
+sample_rate: 16000
+window_seconds: 4.0
+hop_seconds: 2.0
+n_mels: 64
+n_mfcc: 13
+embedding_dim: 128
+model_path: ""
+device: auto
+dataset_roots:
+  ravdess: ""
+  cremad: ""
+  asvspoof: ""
+  wavefake: ""
+train:
+  manifest_path: data/processed/acoustic_manifest.csv
+  output_dir: checkpoints/acoustic
+  batch_size: 16
+  epochs: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  val_split: 0.2
+  seed: 42
+  num_workers: 0
+  device: auto
+  tensorboard_dir: reports/tensorboard/acoustic
+  augment: true
+enabled: true
