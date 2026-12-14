@@ -1,0 +1,76 @@
+{
+  "model_name": "VideoScamClassifier",
+  "total_samples": 4,
+  "accuracy": 0.25,
+  "macro_precision": 0.0625,
+  "macro_recall": 0.25,
+  "macro_f1": 0.1,
+  "roc_auc": null,
+  "confusion_matrix": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "class_metrics": {
+    "Low": {
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "tp": 1,
+      "fp": 3,
+      "fn": 0,
+      "tn": 0
+    },
+    "Moderate": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 3
+    },
+    "High": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 3
+    },
+    "Critical": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 3
+    }
+  },
+  "average_latency_ms": 438.2133483886719,
+  "hardware": "Windows 10 (CPU)",
+  "timestamp": "2026-11-29T08:40:01Z"
+}

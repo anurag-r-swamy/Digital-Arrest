@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases, media, checkpoints, and logs
+data/vidarrestnet.db
+data/logs/*.log
+data/logs/*.jsonl
+data/datasets/raw/*
+!data/datasets/raw/.gitkeep
+data/datasets/processed/*
+!data/datasets/processed/.gitkeep
+data/datasets/interim/*
+!data/datasets/interim/.gitkeep
+data/datasets/labels/*
+!data/datasets/labels/.gitkeep
+data/models/checkpoints/*
+!data/models/checkpoints/.gitkeep
+data/models/exported/*
+!data/models/exported/.gitkeep
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Large raw/downloaded media datasets (exceed GitHub 100MB limit; keep manifests & trained models)
+datasets/raw/
+datasets/video/emotion_videos/
+datasets/audio/*/*.wav
+Digital-Arrest/

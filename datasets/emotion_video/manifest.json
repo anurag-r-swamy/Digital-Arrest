@@ -1,0 +1,130 @@
+{
+  "samples": [
+    {
+      "id": "evid_0",
+      "session_id": "evid_s_0",
+      "emotion": "Angry / Coercive",
+      "video_file": "../video/emotion_videos/001_camA_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_1",
+      "session_id": "evid_s_1",
+      "emotion": "Calm / Neutral",
+      "video_file": "../video/emotion_videos/001_camA_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_2",
+      "session_id": "evid_s_2",
+      "emotion": "Distressed / Sad",
+      "video_file": "../video/emotion_videos/001_camA_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_3",
+      "session_id": "evid_s_3",
+      "emotion": "Angry / Coercive",
+      "video_file": "../video/emotion_videos/001_camB_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_4",
+      "session_id": "evid_s_4",
+      "emotion": "Calm / Neutral",
+      "video_file": "../video/emotion_videos/001_camB_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_5",
+      "session_id": "evid_s_5",
+      "emotion": "Distressed / Sad",
+      "video_file": "../video/emotion_videos/001_camB_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_6",
+      "session_id": "evid_s_6",
+      "emotion": "Angry / Coercive",
+      "video_file": "../video/emotion_videos/001_camC_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_7",
+      "session_id": "evid_s_7",
+      "emotion": "Calm / Neutral",
+      "video_file": "../video/emotion_videos/001_camC_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_8",
+      "session_id": "evid_s_8",
+      "emotion": "Distressed / Sad",
+      "video_file": "../video/emotion_videos/001_camC_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_9",
+      "session_id": "evid_s_9",
+      "emotion": "Angry / Coercive",
+      "video_file": "../video/emotion_videos/002_camA_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_10",
+      "session_id": "evid_s_10",
+      "emotion": "Calm / Neutral",
+      "video_file": "../video/emotion_videos/002_camA_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_11",
+      "session_id": "evid_s_11",
+      "emotion": "Distressed / Sad",
+      "video_file": "../video/emotion_videos/002_camA_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_12",
+      "session_id": "evid_s_12",
+      "emotion": "Angry / Coercive",
+      "video_file": "../video/emotion_videos/002_camB_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_13",
+      "session_id": "evid_s_13",
+      "emotion": "Calm / Neutral",
+      "video_file": "../video/emotion_videos/002_camB_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_14",
+      "session_id": "evid_s_14",
+      "emotion": "Distressed / Sad",
+      "video_file": "../video/emotion_videos/002_camB_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_15",
+      "session_id": "evid_s_15",
+      "emotion": "Angry / Coercive",
+      "video_file": "../video/emotion_videos/002_camC_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_16",
+      "session_id": "evid_s_16",
+      "emotion": "Calm / Neutral",
+      "video_file": "../video/emotion_videos/002_camC_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "evid_17",
+      "session_id": "evid_s_17",
+      "emotion": "Distressed / Sad",
+      "video_file": "../video/emotion_videos/002_camC_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    }
+  ]
+}

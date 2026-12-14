@@ -1,0 +1,28 @@
+{
+  "model_type": "emotion_audio",
+  "version": "1.0",
+  "config": {
+    "sample_rate": 16000,
+    "n_mels": 64,
+    "n_fft": 1024,
+    "hop_length": 512,
+    "duration_sec": 5.0,
+    "embedding_dim": 128,
+    "num_classes": 4,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "epochs": 10
+  },
+  "emotion_labels": [
+    "Calm / Neutral",
+    "Distressed / Sad",
+    "Urgent / Fearful",
+    "Angry / Coercive"
+  ],
+  "total_samples": 464,
+  "train_samples": 324,
+  "val_samples": 68,
+  "test_samples": 72,
+  "test_accuracy": 0.5694444444444444,
+  "test_macro_f1": 0.5017094017094017
+}

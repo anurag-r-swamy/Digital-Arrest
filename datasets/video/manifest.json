@@ -1,0 +1,130 @@
+{
+  "samples": [
+    {
+      "id": "vid_emo_0",
+      "session_id": "vid_sess_0",
+      "label": "Critical",
+      "video_file": "emotion_videos/001_camA_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_1",
+      "session_id": "vid_sess_1",
+      "label": "Low",
+      "video_file": "emotion_videos/001_camA_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_2",
+      "session_id": "vid_sess_2",
+      "label": "Moderate",
+      "video_file": "emotion_videos/001_camA_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_3",
+      "session_id": "vid_sess_3",
+      "label": "High",
+      "video_file": "emotion_videos/001_camB_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_4",
+      "session_id": "vid_sess_4",
+      "label": "Low",
+      "video_file": "emotion_videos/001_camB_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_5",
+      "session_id": "vid_sess_5",
+      "label": "Moderate",
+      "video_file": "emotion_videos/001_camB_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_6",
+      "session_id": "vid_sess_6",
+      "label": "High",
+      "video_file": "emotion_videos/001_camC_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_7",
+      "session_id": "vid_sess_7",
+      "label": "Low",
+      "video_file": "emotion_videos/001_camC_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_8",
+      "session_id": "vid_sess_8",
+      "label": "Moderate",
+      "video_file": "emotion_videos/001_camC_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_9",
+      "session_id": "vid_sess_9",
+      "label": "Critical",
+      "video_file": "emotion_videos/002_camA_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_10",
+      "session_id": "vid_sess_10",
+      "label": "Low",
+      "video_file": "emotion_videos/002_camA_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_11",
+      "session_id": "vid_sess_11",
+      "label": "Moderate",
+      "video_file": "emotion_videos/002_camA_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_12",
+      "session_id": "vid_sess_12",
+      "label": "High",
+      "video_file": "emotion_videos/002_camB_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_13",
+      "session_id": "vid_sess_13",
+      "label": "Low",
+      "video_file": "emotion_videos/002_camB_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_14",
+      "session_id": "vid_sess_14",
+      "label": "Moderate",
+      "video_file": "emotion_videos/002_camB_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_15",
+      "session_id": "vid_sess_15",
+      "label": "High",
+      "video_file": "emotion_videos/002_camC_S1_angry.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_16",
+      "session_id": "vid_sess_16",
+      "label": "Low",
+      "video_file": "emotion_videos/002_camC_S1_neutral.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    },
+    {
+      "id": "vid_emo_17",
+      "session_id": "vid_sess_17",
+      "label": "Moderate",
+      "video_file": "emotion_videos/002_camC_S1_sad.MOV",
+      "source": "UniDataPro/video-emotion-recognition-dataset"
+    }
+  ]
+}

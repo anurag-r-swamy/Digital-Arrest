@@ -1,0 +1,25 @@
+{
+  "model_type": "transcript",
+  "version": "1.0",
+  "config": {
+    "vocab_size": 5000,
+    "max_length": 128,
+    "d_model": 128,
+    "n_heads": 4,
+    "num_layers": 2,
+    "dim_feedforward": 256,
+    "dropout": 0.2,
+    "embedding_dim": 128,
+    "num_classes": 4,
+    "batch_size": 16,
+    "learning_rate": 0.0005,
+    "epochs": 10
+  },
+  "vocab_size_actual": 5000,
+  "total_samples": 6761,
+  "train_samples": 4733,
+  "val_samples": 1015,
+  "test_samples": 1013,
+  "test_accuracy": 0.9407699901283317,
+  "test_macro_f1": 0.8732993252706418
+}

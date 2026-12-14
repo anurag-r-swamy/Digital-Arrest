@@ -1,0 +1,20 @@
+{
+  "model_type": "video",
+  "version": "1.0",
+  "config": {
+    "input_size": 224,
+    "fps": 5,
+    "num_frames": 16,
+    "embedding_dim": 128,
+    "num_classes": 4,
+    "batch_size": 8,
+    "learning_rate": 0.0001,
+    "epochs": 10
+  },
+  "total_samples": 18,
+  "train_samples": 11,
+  "val_samples": 3,
+  "test_samples": 4,
+  "test_accuracy": 0.25,
+  "test_macro_f1": 0.1
+}

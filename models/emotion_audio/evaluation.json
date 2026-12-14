@@ -1,0 +1,76 @@
+{
+  "model_name": "IndianAudioEmotionClassifier",
+  "total_samples": 72,
+  "accuracy": 0.5694444444444444,
+  "macro_precision": 0.5887896825396826,
+  "macro_recall": 0.5410052910052909,
+  "macro_f1": 0.5017094017094017,
+  "roc_auc": null,
+  "confusion_matrix": [
+    [
+      7,
+      1,
+      2,
+      17
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      14,
+      5
+    ],
+    [
+      0,
+      1,
+      1,
+      19
+    ]
+  ],
+  "class_metrics": {
+    "Low": {
+      "precision": 0.875,
+      "recall": 0.25925925925925924,
+      "f1": 0.39999999999999997,
+      "tp": 7,
+      "fp": 1,
+      "fn": 20,
+      "tn": 44
+    },
+    "Moderate": {
+      "precision": 0.25,
+      "recall": 0.3333333333333333,
+      "f1": 0.28571428571428575,
+      "tp": 1,
+      "fp": 3,
+      "fn": 2,
+      "tn": 66
+    },
+    "High": {
+      "precision": 0.7777777777777778,
+      "recall": 0.6666666666666666,
+      "f1": 0.717948717948718,
+      "tp": 14,
+      "fp": 4,
+      "fn": 7,
+      "tn": 47
+    },
+    "Critical": {
+      "precision": 0.4523809523809524,
+      "recall": 0.9047619047619048,
+      "f1": 0.6031746031746031,
+      "tp": 19,
+      "fp": 23,
+      "fn": 2,
+      "tn": 28
+    }
+  },
+  "average_latency_ms": 78.23319435119629,
+  "hardware": "Windows 10 (CPU)",
+  "timestamp": "2026-11-29T09:50:00Z"
+}

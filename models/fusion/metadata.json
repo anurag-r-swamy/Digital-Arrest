@@ -1,0 +1,21 @@
+{
+  "model_type": "fusion",
+  "version": "1.0",
+  "config": {
+    "video_dim": 128,
+    "audio_dim": 128,
+    "transcript_dim": 128,
+    "fusion_hidden": 128,
+    "num_classes": 4,
+    "dropout": 0.3,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "epochs": 10
+  },
+  "total_samples": 202,
+  "train_samples": 141,
+  "val_samples": 30,
+  "test_samples": 31,
+  "test_accuracy": 0.8387096774193549,
+  "test_macro_f1": 0.5833333333333333
+}
